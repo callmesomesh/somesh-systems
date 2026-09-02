@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somesh Samanta — working marketing systems</title>
+<meta name="description" content="Six working marketing systems — lead attribution, daily reporting, analytics forensics, list hygiene, WhatsApp campaign safety, channel-matched landing pages. Clean-room reconstructions of production work, open source, synthetic data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7; --surface: #ffffff; --ink: #1a1d1a; --muted: #5e645c;
+    --faint: #8a9086; --line: #d9dbd2; --line-soft: #e8eae2;
+    --accent: #1f6f54; --accent-soft: #e3efe9;
+    --warn: #a05e12; --warn-soft: #f6ecdd;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --serif: 'Source Serif 4', Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .shell { max-width: 1000px; margin: 0 auto; padding: 0 20px 96px; }
+
+  .masthead { padding: 28px 0 20px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; }
+  .wordmark { font-family: var(--mono); font-size: 20px; font-weight: 600; letter-spacing: .04em; margin: 0; }
+  .wordmark span { color: var(--accent); }
+  .badge { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); background: var(--surface); padding: 5px 10px; border-radius: 3px; }
+
+  h1.thesis { font-family: var(--serif); font-weight: 700; font-size: clamp(27px, 4.2vw, 42px); line-height: 1.2; max-width: 24ch; margin: 44px 0 14px; }
+  .standfirst { color: var(--muted); max-width: 74ch; margin: 0 0 10px; }
+  .standfirst b { color: var(--ink); font-weight: 600; }
+
+  .systems { margin-top: 40px; border-top: 1px solid var(--line); }
+  .sys { border-bottom: 1px solid var(--line); padding: 26px 0; }
+  .sys-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+  .sys-name { font-family: var(--mono); font-size: 17px; font-weight: 600; margin: 0; }
+  .sys-name span { color: var(--accent); }
+  .sys-proves { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--faint); }
+  .sys-links { margin-left: auto; display: flex; gap: 14px; font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+  .sys-what { max-width: 72ch; margin: 10px 0 12px; }
+  .sys-trace { font-family: var(--mono); font-size: 12.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--line-soft); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; padding: 8px 12px; max-width: 100%; overflow-x: auto; white-space: pre; }
+  .sys-trace::before { content: "output, verbatim  "; color: var(--faint); letter-spacing: .06em; }
+
+  .pattern { max-width: 76ch; margin-top: 48px; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--accent); font-weight: 600; }
+  .pattern h2, .about h2 { font-family: var(--serif); font-size: 26px; margin: 8px 0 12px; }
+
+  .provenance { border-left: 3px solid var(--warn); background: var(--warn-soft); border-radius: 0 6px 6px 0; padding: 16px 18px; margin-top: 40px; max-width: 76ch; }
+  .provenance .label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; font-weight: 600; color: var(--warn); }
+  .provenance p { margin: 8px 0 0; font-size: 14px; }
+
+  .about { max-width: 76ch; margin-top: 48px; }
+
+  .contact { margin-top: 48px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px; max-width: 76ch; }
+  .contact h2 { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; margin: 0 0 14px; }
+  .contact p { margin: 0 0 10px; }
+  .contact .mail { font-family: var(--mono); font-size: 14px; }
+
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 14px; color: var(--muted); }
+  footer .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 16px; }
+
+  @media (max-width: 700px) {
+    .badge, .sys-links, footer .links { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <h1 class="wordmark">somesh<span>samanta</span></h1>
+    <span class="badge">6 working demos · all open source · all synthetic data</span>
+  </header>
+
+  <h1 class="thesis">Marketing systems you can operate, break, and read the source of — before we ever talk.</h1>
+  <p class="standfirst">I build the machinery behind B2B demand generation — capture, attribution, list hygiene, campaign safety, and the reporting that says what actually worked — and then I run it. The six systems below are <b>working reconstructions of production work</b>: each runs in your browser on synthetic data, prints its reasoning, and ships with a test suite. Not screenshots, not case-study prose.</p>
+
+  <section class="systems" aria-label="The systems">
+
+    <article class="sys">
+      <div class="sys-top">
+        <h2 class="sys-name">lead<span>flow</span></h2>
+        <span class="sys-proves">ATTRIBUTION · IDENTITY · ROUTING</span>
+        <span class="sys-links"><a href="https://leadflow-demo-someshs-projects-04586766.vercel.app/">live demo</a><a href="https://github.com/callmesomesh/leadflow">source</a></span>
+      </div>
+      <p class="sys-what">One prospect arriving through four channels becomes one CRM record, with every touch attributed to a canonical source by fixed precedence — a paid click ID always beats a stale UTM — and dedup rules that never merge two strangers on a name match.</p>
+      <div class="sys-trace">identity  merged into existing contact — arjunmehta@gmail.com ≡ arjun.mehta+vendors@gmail.com (canonicalized); role band filled; nothing overwritten</div>
+    </article>
+
+    <article class="sys">
+      <div class="sys-top">
+        <h2 class="sys-name">daily<span>pulse</span></h2>
+        <span class="sys-proves">REPORTING · SLA · HONEST NUMBERS</span>
+        <span class="sys-links"><a href="https://daily-pulse-demo.vercel.app/">live demo</a><a href="https://github.com/callmesomesh/daily-pulse">source</a></span>
+      </div>
+      <p class="sys-what">Six dashboards compiled into the one email a founder reads: funnel leaks against baseline, leads gone silent past the follow-up promise, ranked actions labeled as hypotheses — and a flat refusal to print a day-over-day delta against stale data.</p>
+      <div class="sys-trace">⚠ NO DAY-OVER-DAY NUMBERS TODAY — yesterday's snapshot is 96h old (max 36h). A quietly wrong number gets believed; fix the snapshot job.</div>
+    </article>
+
+    <article class="sys">
+      <div class="sys-top">
+        <h2 class="sys-name">funnel<span>doctor</span></h2>
+        <span class="sys-proves">ANALYTICS FORENSICS</span>
+        <span class="sys-links"><a href="https://funnel-doctor-demo.vercel.app/">live demo</a><a href="https://github.com/callmesomesh/funnel-doctor">source</a></span>
+      </div>
+      <p class="sys-what">Before you believe a growth chart, find out how much of it is your own team clicking around. Separates internal pollution from real users, and a real conversion collapse from a tracking event that silently died — with the evidence for every finding.</p>
+      <div class="sys-trace">CRITICAL  "export_completed" stopped firing 2026-08-18 — tracking break, not user behavior. Treat export metrics after that date as unmeasured, not zero.</div>
+    </article>
+
+    <article class="sys">
+      <div class="sys-top">
+        <h2 class="sys-name">list<span>forge</span></h2>
+        <span class="sys-proves">DELIVERABILITY · LIST HYGIENE</span>
+        <span class="sys-links"><a href="https://listforge-demo.vercel.app/">live demo</a><a href="https://github.com/callmesomesh/listforge">source</a></span>
+      </div>
+      <p class="sys-what">Segment before you load: live DNS MX checks and catch-all detection split a list into a clean cohort that sends now and a held cohort that gets a human decision — because no verifier at any price can tell a real inbox from a typo on a catch-all domain. The MX panel in the demo runs real DNS, not a script.</p>
+      <div class="sys-trace">Hold — MX (mx.improvmx.com) belongs to a provider known to accept mail for any address by default; per-mailbox verification is meaningless here</div>
+    </article>
+
+    <article class="sys">
+      <div class="sys-top">
+        <h2 class="sys-name">safe<span>send</span></h2>
+        <span class="sys-proves">CAMPAIGN SAFETY · COMPLIANCE</span>
+        <span class="sys-links"><a href="https://safesend-wa-demo.vercel.app/">live demo</a><a href="https://github.com/callmesomesh/safesend-wa">source</a></span>
+      </div>
+      <p class="sys-what">A WhatsApp broadcast engine where the refusals are the product: opt-outs suppressed permanently and checked before capacity, cross-run dedup, hard daily cap, dry-run by default, and a kill switch that halts mid-flight leaving state a resume can trust.</p>
+      <div class="sys-trace">Kill switch pulled after 3 messages. 36 queued contacts were never reached. Resume sends each remaining contact exactly once — no double-sends.</div>
+    </article>
+
+    <article class="sys">
+      <div class="sys-top">
+        <h2 class="sys-name">hero<span>match</span></h2>
+        <span class="sys-proves">CONVERSION · MESSAGE MATCH</span>
+        <span class="sys-links"><a href="https://heromatch-demo.vercel.app/">live demo</a><a href="https://github.com/callmesomesh/heromatch">source</a></span>
+      </div>
+      <p class="sys-what">One landing URL whose hero rewrites itself to match the paid click that brought the visitor — search intent, social interruption, or B2B procurement — while organic traffic and search engines always see the one canonical page.</p>
+      <div class="sys-trace">winner  click_id:gclid → variant "paid_google"   outranked  utm_source=newsletter (forwarded-link trap)</div>
+    </article>
+
+  </section>
+
+  <div class="pattern">
+    <span class="kicker">THE PATTERN</span>
+    <h2>Every one of these is a refusal layer</h2>
+    <p>A report that refuses stale comparisons. A sender that refuses suppressed contacts. A verifier that refuses to guess on catch-all domains. An attribution engine that refuses to merge strangers. A lander that refuses to show organic visitors a paid promise. The hard part of marketing operations isn't making systems act — it's making them refuse correctly, and print their reasoning so a human can audit the refusal. That judgment is what these demos are actually demonstrating; the code is just how you can check it.</p>
+  </div>
+
+  <aside class="provenance">
+    <span class="label">ORIGINAL VS. RECONSTRUCTION</span>
+    <p>Each system's production original is real work I built and operated — on live company websites, real ad accounts, a real inbound WhatsApp number, real CRM and analytics stacks. These public demos are clean-room, generalized reconstructions: every person, company, number and dataset in them is synthetic, and no employer's code, data or identifiers appear anywhere in the repos. Each demo states on its own page what the original did and what this reconstruction changes.</p>
+  </aside>
+
+  <div class="about">
+    <span class="kicker">WHO BUILT THIS</span>
+    <h2>Somesh Samanta</h2>
+    <p>Four years in B2B marketing. I started as an SDR — 130+ demos booked cold — then moved into building everything around the sale: positioning, outbound, paid, events, and the CRM and automation underneath. Currently running GTM at a spatial-intelligence platform; before that I built a construction-SaaS demand-generation motion largely solo, and it kept running after I left — which is the standard I hold this work to. Published in <a href="https://www.nbmcw.com/product-technology/technologies-digitilization-software/digital-technologies-bridging-the-gap-between-plan-and-execution.html">NBM&amp;CW</a> (June 2026) alongside the managing directors of JCB India, Sany India, Terex India and CASE Construction.</p>
+    <p><b>Stack I ship in:</b> TypeScript, Next.js, Node, Vitest, Vercel · HubSpot, Apollo, Smartlead, n8n · GA4, Google Search Console, Mixpanel.</p>
+  </div>
+
+  <div class="contact" id="contact">
+    <h2>WHAT HAPPENS NEXT</h2>
+    <p><b>Hiring for growth, demand gen, or marketing ops?</b> The demos are the portfolio review — <a href="mailto:someshsamanta6@gmail.com?subject=Interview%20—%20saw%20your%20systems">email me</a> and we can walk through any of them, including the parts that went wrong in production.</p>
+    <p><b>Want one of these running on your stack?</b> Each system exists as a fixed-scope implementation. <a href="mailto:someshsamanta6@gmail.com?subject=Implementation%20—%20which%20system%20and%20what%20stack">Tell me which one and what you run</a>, and you'll get scope, timeline and price — not a discovery-call funnel.</p>
+    <p class="mail"><a href="mailto:someshsamanta6@gmail.com">someshsamanta6@gmail.com</a> · <a href="https://www.linkedin.com/in/somesh-samanta-visitmyprofile">LinkedIn</a> · <a href="https://github.com/callmesomesh">GitHub</a></p>
+  </div>
+
+  <footer>
+    <span>Gurugram, Delhi NCR — open to relocating</span>
+    <nav class="links">
+      <a href="https://github.com/callmesomesh">github.com/callmesomesh</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>
